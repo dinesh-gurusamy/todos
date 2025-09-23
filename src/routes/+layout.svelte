@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { page } from '$app/state';
 	import { Toaster } from '$lib/components/ui/sonner/index.js';
 	// import { prefetch } from '@sveltejs/kit'; // Removed: not exported by SvelteKit
 	import { goto } from '$app/navigation';
@@ -12,6 +13,7 @@
 	import { enhance } from '$app/forms';
 	import { toast } from 'svelte-sonner';
 	let { children, data } = $props();
+	console.log('Layout data:', data);
 	let todoTitle = $state('');
 	let todoDescription = $state('');
 </script>
@@ -47,6 +49,7 @@
 					use:enhance={({ formData }) => {
 						formData.set('title', todoTitle);
 						formData.set('description', todoDescription);
+
 						return async ({ result }) => {
 							if (result.type === 'success') {
 								toast('Todo added successfully!');
@@ -80,13 +83,18 @@
 						/>
 					</div>
 					<Dialog.Footer class="flex justify-end gap-3 pt-4">
-						<Button
-							type="reset"
-							variant="outline"
-							onclick={() => (todoTitle = todoDescription = '')}
-						>
-							Cancel
-						</Button>
+						<Dialog.Close>
+							<Button
+								type="reset"
+								variant="outline"
+								onclick={() => {
+									todoTitle = '';
+									todoDescription = '';
+								}}
+							>
+								Cancel
+							</Button>
+						</Dialog.Close>
 						<Button type="submit" class="bg-blue-600 text-white hover:bg-blue-700">Save Todo</Button
 						>
 					</Dialog.Footer>
@@ -94,16 +102,19 @@
 			</Dialog.Content>
 		</Dialog.Root>
 		{#if data?.todos}
-		<nav class="space-y-2">
-			{#each data.todos as todo}
-				<button
-					onclick={() => goto(`/todos/${todo.id}`)}
-					class="block w-full rounded-lg px-3 py-2 text-left transition hover:bg-white/10"
-				>
-					{todo.title}
-				</button>
-			{/each}
-		</nav>
+			<nav class="space-y-2">
+				{#each data.todos as todo}
+					<button
+						onclick={() => goto(`/todos/${todo.id}`)}
+						class="block w-full rounded-lg px-3 py-2 text-left transition
+               {page.url.pathname === `/todos/${todo.id}`
+							? 'bg-white/20 font-bold'
+							: 'hover:bg-white/10'}"
+					>
+						{todo.title}
+					</button>
+				{/each}
+			</nav>
 		{/if}
 	</aside>
 

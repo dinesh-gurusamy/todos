@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {CheckCircle, ListTodo, Sparkles, PlusCircle} from "lucide-svelte";
+  import {ListTodo, Sparkles,} from "lucide-svelte";
 </script>
 
 <div class="space-y-16">
@@ -23,7 +23,7 @@
     <h2 class="mb-8 text-3xl font-bold text-white">✨ Features</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div class="rounded-2xl bg-white/10 backdrop-blur-lg p-6 shadow-xl hover:shadow-2xl transition">
-        <CheckCircle class="mb-4 h-10 w-10 text-green-400" />
+       
         <h3 class="text-xl font-semibold text-white">Task Completion</h3>
         <p class="mt-2 text-gray-300">
           Mark your todos as completed with a single click using the intuitive checkbox system.
@@ -39,7 +39,7 @@
       </div>
 
       <div class="rounded-2xl bg-white/10 backdrop-blur-lg p-6 shadow-xl hover:shadow-2xl transition">
-        <PlusCircle class="mb-4 h-10 w-10 text-pink-400" />
+        
         <h3 class="text-xl font-semibold text-white">Quick Add</h3>
         <p class="mt-2 text-gray-300">
           Add new tasks instantly with a beautiful dialog form — title and description included.
